@@ -11,6 +11,10 @@ Features:
 * Configurable parameters: Tx range, Tx success probability (a constant), Rx sensitivity in dBm, AWGN standard deviation, RSSI level at which 50% of packets are received successfully, and the path loss exponent.
 * Visualization similar to UDGM visualization
 
+The Capture Effect is partially supported: only the signal from the strongest two transmitters are taken into account. (Due to Cooja complexities, it is nontrivial to do a full implementation.)   `-3 dBm` is used as the threshold for co-channel rejection: a value taken from the CC2420 datasheet. Transmission start times are not taken into account. To summarize, if the signal from the strongest transmitter is more than 3 dB stronger than the second strongest signal, the packet is received, otherwise it is not.
+
+There is no separate setting for interference range. If the signal is outside the Tx range, it is assumed to be too weak to interfere.
+
 # Modeling the packet reception probability
 
 This Cooja plugin uses the logistic function to model the PRR-RSSI relationship:
