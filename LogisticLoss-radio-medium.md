@@ -16,6 +16,22 @@ The Capture Effect is partially supported: only the signal from the strongest tw
 
 There is no separate setting for interference range. If the signal is outside the Tx range, it is assumed to be too weak to interfere.
 
+Example configuration for the LogisticLoss medium from a `.csc` file: (the parameter values are the default ones, meaning that all of them could be left out from the .csc, and the some behavior achieved):
+
+    <radiomedium>
+      org.contikios.cooja.radiomediums.LogisticLoss
+      <transmitting_range>50.0</transmitting_range>
+      <success_ratio_tx>1.0</success_ratio_tx>
+      <rx_sensitivity>-100.0</rx_sensitivity>
+      <rssi_inflection_point>-92.0</rssi_inflection_point>
+      <path_loss_exponent>3.0</path_loss_exponent>
+      <awgn_sigma>3.0</awgn_sigma>
+      <enable_time_variation>false</enable_time_variation>
+      <time_variation_min_pl_db>-10.0</time_variation_min_pl_db>
+      <time_variation_max_pl_db>10.0</time_variation_max_pl_db>
+    </radiomedium>
+
+
 # Modeling the packet reception probability
 
 This Cooja plugin uses the logistic function to model the PRR-RSSI relationship:
